@@ -105,7 +105,7 @@ Publicar (cuando haya OK de infra): `aws s3 sync dist/cdn/ s3://<bucket-cdn>/ �
 distribución y dominio `[[confirmar]]`; nada de eso está creado. Ideal: un workflow que
 publique al crear el tag `v2.x.y`, con aprobación manual.
 
-Presupuesto de tamaño: **15 KB gzip** (`npm run size` falla si se pasa). Hoy: ~5,4 KB gzip.
+Presupuesto de tamaño: **15 KB gzip** (`npm run size` falla si se pasa). Hoy: ~5,7 KB gzip.
 
 ## 7. Migración desde el widget legacy (BB Media)
 

@@ -1,7 +1,7 @@
 # Where to Stream · widget de Origin Nexus (v2)
 
 Web component embebible que muestra **dónde ver** una película o serie en un país:
-suscripción, gratis/AVOD, alquiler y compra. Shadow DOM, sin dependencias, **~5,4 KB gzip**.
+suscripción, gratis/AVOD, alquiler y compra. Shadow DOM, sin dependencias, **~5,7 KB gzip**.
 
 ```html
 <script src="https://cdn.origin.fabricdata.com/where-to-stream/2/where-to-stream.js" defer></script>

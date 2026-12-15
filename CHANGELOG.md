@@ -7,7 +7,7 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado 
 Reescritura completa. Sin compatibilidad con el snippet legacy (ver `docs/INTEGRACION.md` §7).
 
 ### Agregado
-- Web component `<fabric-where-to-stream>` con Shadow DOM, sin dependencias (~5,4 KB gzip).
+- Web component `<fabric-where-to-stream>` con Shadow DOM, sin dependencias (~5,7 KB gzip).
 - Look & feel de Origin Nexus vía `@fabric-data-it/nexus-tokens` (tema oscuro y claro, layout `full`/`compact`).
 - Ofertas agrupadas por modelo (suscripción, gratis/AVOD, alquiler, compra) con precio y calidad.
 - i18n `en`/`es`/`pt`; eventos `fws:load`, `fws:click`, `fws:error`; `::part()` para estilos.
