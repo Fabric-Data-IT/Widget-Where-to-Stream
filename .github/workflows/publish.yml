@@ -1,7 +1,7 @@
 name: Publish to CDN
 
 # Publica el bundle en el CDN (CloudFront) al empujar un tag `v2.x.y` igual a la versión
-# de package.json. El rol de AWS solo confía en tags `v*` de este repo (terraform/widget-cdn
+# de package.json. El rol de AWS solo confía en el environment `cdn` de este repo (terraform/widget-cdn
 # en API-Insights-Integrations), y de ahí salen las variables del repo que usa este job.
 # WIDGET_BASE_URL queda compilada como api-base por defecto (hoy la URL *.cloudfront.net).
 on:
@@ -17,6 +17,8 @@ concurrency: publish-cdn
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # Revisores obligatorios y solo tags v*: el rol de AWS confía únicamente en este environment.
+    environment: cdn
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
