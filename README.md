@@ -1,16 +1,19 @@
 # Where to Stream · widget de Origin Nexus (v2)
 
 Web component embebible que muestra **dónde ver** una película o serie en un país:
-suscripción, gratis/AVOD, alquiler y compra. Shadow DOM, sin dependencias, **~5,7 KB gzip**.
+suscripción, gratis/AVOD, alquiler y compra. Shadow DOM, sin dependencias, **~6 KB gzip**.
 
 ```html
-<script src="https://cdn.origin.fabricdata.com/where-to-stream/2/where-to-stream.js" defer></script>
+<script src="https://dr0xik8q1x0m3.cloudfront.net/where-to-stream/2/where-to-stream.js" defer></script>
 <fabric-where-to-stream uid="oi-1234" country="US" client-key="pk_live_…"></fabric-where-to-stream>
 ```
 
-> **Estado: beta.** El endpoint de datos (`GET /v1/where-to-stream` de la API de Nexus)
-> **todavía no existe**; la demo corre contra un **mock**. CDN y dominio de API están
-> `[[confirmar]]`. Nada de esto está publicado.
+> **Estado: beta.** El endpoint de datos (`GET /v1/where-to-stream`) está en producción desde
+> el 06-10-2026 (repo `API-Insights-Integrations`, `docs/WHERE-TO-STREAM.md`). Para el MVP, API
+> y bundle salen por **una distribución de CloudFront con su URL por defecto**
+> (`dr0xik8q1x0m3.cloudfront.net`, stack `terraform/widget-cdn` de ese repo, aplicado el
+> 16-12-2026); el dominio propio (`widgets.origin.fabricdata.com`) se suma después sin romper
+> snippets. La demo sigue corriendo contra un **mock**.
 
 | Doc | Qué tiene |
 |-----|-----------|

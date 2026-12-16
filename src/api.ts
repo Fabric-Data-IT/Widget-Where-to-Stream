@@ -1,10 +1,13 @@
 import type { IdType, Monetization, Offer, WhereToStreamResponse } from './types';
 
+declare const __API_BASE__: string;
+
 /**
- * Base por defecto de la API de widgets de Nexus.
- * [[confirmar: dominio definitivo]] — necesita DNS + API Gateway; ver docs/API-CONTRACT.md.
+ * Base por defecto de la API del widget. La fija el build con `WIDGET_BASE_URL` (en el CDN, la
+ * URL de CloudFront); un sitio la puede pisar con el atributo `api-base`.
  */
-export const DEFAULT_API_BASE = 'https://widgets.origin.fabricdata.com';
+export const DEFAULT_API_BASE =
+  typeof __API_BASE__ === 'string' ? __API_BASE__ : 'https://widgets.origin.fabricdata.com';
 
 export interface Query {
   apiBase: string;

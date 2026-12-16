@@ -1,6 +1,6 @@
 name: CI
 
-# Solo verifica. No publica nada: ni CDN ni GitHub Pages (Pages sigue sirviendo `main` tal cual).
+# Solo verifica. Publicar en el CDN es `publish.yml` (tags v*); Pages sigue sirviendo `main` tal cual.
 on:
   pull_request:
   push:

@@ -2,6 +2,15 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado SemVer.
 
+## [Sin publicar]
+
+### Agregado
+- Variante `layout="badge"`: pastilla en línea con hasta 3 logos (uno por plataforma, suscripción primero) y «+N».
+- `api-base` por defecto configurable al compilar (`WIDGET_BASE_URL`) y workflow `publish.yml` que publica en el CDN desde tags `v*`.
+
+### Cambiado
+- README y contrato de API: el endpoint `GET /v1/where-to-stream` ya está en producción (falta el dominio).
+
 ## [2.0.0-beta.1] - 2026-10-05
 
 Reescritura completa. Sin compatibilidad con el snippet legacy (ver `docs/INTEGRACION.md` §7).

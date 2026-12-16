@@ -1,13 +1,14 @@
 # Integración del widget Where to Stream v2
 
 > Guía para el equipo y base para la versión pública (en inglés) que se le dará al cliente.
-> Las URLs de CDN y API están marcadas `[[confirmar]]`: dependen de DNS/infra con OK de Joel.
+> `dr0xik8q1x0m3.cloudfront.net` es la distribución de CloudFront de `terraform/widget-cdn`
+> (API-Insights-Integrations): sirve la API (`/v1/where-to-stream*`) y el bundle.
 
 ## 1. Snippet
 
 ```html
 <script
-  src="https://cdn.origin.fabricdata.com/where-to-stream/2.0.0/where-to-stream.js"
+  src="https://dr0xik8q1x0m3.cloudfront.net/where-to-stream/2.0.0/where-to-stream.js"
   integrity="sha384-…"
   crossorigin="anonymous"
   defer></script>
@@ -37,8 +38,8 @@
 | `client-key` | sí | publishable key del cliente | — |
 | `locale` | no | `en` · `es` · `pt` | `lang` de la página → navegador → `en` |
 | `theme` | no | `dark` · `light` | `dark` |
-| `layout` | no | `full` (agrupado por modelo) · `compact` (fila de logos) | `full` |
-| `api-base` | no | URL | `https://widgets.origin.fabricdata.com` `[[confirmar]]` |
+| `layout` | no | `full` (agrupado por modelo) · `compact` (fila de logos) · `badge` (pastilla en línea: «Ver en» + hasta 3 logos, uno por plataforma, y «+N») | `full` |
+| `api-base` | no | URL | la del CDN de donde salió el script (`WIDGET_BASE_URL` al compilar) |
 
 Cambiar un atributo en vivo re-renderiza (y vuelve a pedir si cambió un dato).
 
@@ -100,12 +101,14 @@ npm run demo        # http://localhost:4173/demo/  (con mock)
 2/where-to-stream.js       alias de major → Cache-Control: public, max-age=300
 ```
 
-Publicar (cuando haya OK de infra): `aws s3 sync dist/cdn/ s3://<bucket-cdn>/ …` con los
-`Cache-Control` de arriba + invalidación de CloudFront **solo** del alias de major. Bucket,
-distribución y dominio `[[confirmar]]`; nada de eso está creado. Ideal: un workflow que
-publique al crear el tag `v2.x.y`, con aprobación manual.
+Publicar: empujar el tag `v<versión de package.json>` (por ejemplo `v2.0.0`). El workflow
+`publish.yml` verifica, sube `/<versión>/` (inmutable: falla si ya existe) y `/<major>/` con los
+`Cache-Control` de arriba, e invalida solo el alias de major. La infra (bucket, CloudFront,
+rol de AWS) está en `API-Insights-Integrations/terraform/widget-cdn`, **sin aplicar** hasta
+que exista el DNS; de ahí salen las variables del repo `CDN_PUBLISH_ROLE_ARN`, `CDN_BUCKET` y
+`CDN_DISTRIBUTION_ID`.
 
-Presupuesto de tamaño: **15 KB gzip** (`npm run size` falla si se pasa). Hoy: ~5,7 KB gzip.
+Presupuesto de tamaño: **15 KB gzip** (`npm run size` falla si se pasa). Hoy: ~6 KB gzip (con la variante badge).
 
 ## 7. Migración desde el widget legacy (BB Media)
 

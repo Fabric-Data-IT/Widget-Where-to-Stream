@@ -172,6 +172,38 @@ describe('<fabric-where-to-stream>', () => {
     expect(shadow(el).querySelectorAll('h3').length).toBe(0);
     expect(shadow(el).querySelectorAll('li').length).toBe(2);
   });
+
+  it('layout badge: un logo por plataforma, suscripción primero, máximo 3 y "+N"', async () => {
+    vi.stubGlobal(
+      'fetch',
+      respond({
+        offers: [
+          offer({ platformId: 'apple', platformName: 'Apple TV', monetization: 'buy' }),
+          offer({ platformId: 'apple', platformName: 'Apple TV', monetization: 'rent' }),
+          offer({ platformId: 'pluto', platformName: 'Pluto TV', monetization: 'ads' }),
+          offer({ platformId: 'mubi', platformName: 'MUBI', monetization: 'rent' }),
+          offer({ platformId: 'prime', platformName: 'Prime Video', monetization: 'buy' }),
+          offer(),
+        ],
+      }),
+    );
+    const el = await mount({ uid: 'x', country: 'US', locale: 'es', layout: 'badge' });
+    const s = shadow(el);
+    expect([...s.querySelectorAll('a.o')].map((a) => a.getAttribute('title'))).toEqual([
+      'Ver en Netflix, HD',
+      'Ver en Pluto TV, con anuncios · HD',
+      'Ver en Apple TV, HD',
+    ]);
+    expect(s.querySelector('.more')!.textContent).toBe('+2');
+    expect(s.querySelector('.more')!.getAttribute('title')).toBe('2 más');
+  });
+
+  it('layout badge sin sobrantes no muestra "+N"', async () => {
+    vi.stubGlobal('fetch', respond({ offers: [offer()] }));
+    const el = await mount({ uid: 'x', country: 'US', layout: 'badge' });
+    expect(shadow(el).querySelector('.more')).toBeNull();
+    expect(shadow(el).querySelectorAll('li').length).toBe(1);
+  });
 });
 
 describe('api', () => {
