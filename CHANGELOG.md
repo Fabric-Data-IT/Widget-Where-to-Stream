@@ -4,31 +4,33 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado 
 
 ## [Sin publicar]
 
-### Agregado
-- Variante `layout="badge"`: pastilla en línea con hasta 3 logos (uno por plataforma, suscripción primero) y «+N».
-- `api-base` por defecto configurable al compilar (`WIDGET_BASE_URL`) y workflow `publish.yml` que publica en el CDN desde tags `v*`.
+## [2.0.0-beta.1] - 2026-12-16
 
-### Cambiado
-- README y contrato de API: el endpoint `GET /v1/where-to-stream` ya está en producción (falta el dominio).
-
-## [2.0.0-beta.1] - 2026-10-05
-
-Reescritura completa. Sin compatibilidad con el snippet legacy (ver `docs/INTEGRACION.md` §7).
+Primera versión publicada en el CDN: `https://dr0xik8q1x0m3.cloudfront.net/where-to-stream/2.0.0-beta.1/where-to-stream.js`
+(alias de major: `/where-to-stream/2/`). Reescritura completa, sin compatibilidad con el snippet
+legacy (ver `docs/INTEGRACION.md` §7).
 
 ### Agregado
-- Web component `<fabric-where-to-stream>` con Shadow DOM, sin dependencias (~5,7 KB gzip).
-- Look & feel de Origin Nexus vía `@fabric-data-it/nexus-tokens` (tema oscuro y claro, layout `full`/`compact`).
-- Ofertas agrupadas por modelo (suscripción, gratis/AVOD, alquiler, compra) con precio y calidad.
+- Web component `<fabric-where-to-stream>` con Shadow DOM, sin dependencias (~6 KB gzip).
+- Look & feel de Origin Nexus vía `@fabric-data-it/nexus-tokens`: tema oscuro y claro.
+- Layouts `full` (ofertas agrupadas por modelo: suscripción, gratis/AVOD, alquiler y compra, con precio y calidad), `compact` (fila de logos) y `badge` (pastilla en línea con hasta 3 logos, uno por plataforma, y «+N»).
 - i18n `en`/`es`/`pt`; eventos `fws:load`, `fws:click`, `fws:error`; `::part()` para estilos.
-- Contrato de API propio (`docs/API-CONTRACT.md`) con publishable key por cliente.
+- Contrato de API propio (`docs/API-CONTRACT.md`) con publishable key por cliente; el endpoint `GET /v1/where-to-stream` está en producción desde el 06-10-2026.
+- `api-base` por defecto fijada al compilar (`WIDGET_BASE_URL`): la URL de CloudFront.
 - Build versionado para CDN con SRI, presupuesto de tamaño, tests (Vitest + happy-dom) y CI.
-- Página de demo con mock de la API (`demo/`).
+- Workflow `publish.yml`: publica en el CDN desde tags `v*`, con aprobación en el environment `cdn`.
+- Demo con mock de la API (`demo/`), publicada en GitHub Pages.
+- Borrador de la guía pública para clientes (`docs/public/where-to-stream.md`).
 
 ### Quitado
 - Marca BB Media, dependencia del proxy `middle.bb-media.com` y del script `bb-media.com/widgets/where_to_stream.js`.
+- Demo v1 (Vue + Bootstrap) de GitHub Pages.
 
 ### Seguridad
 - Sin `innerHTML` con datos; URLs solo `https:`; requests sin credenciales; links `noopener noreferrer sponsored`.
 
 ### Licencia
 - MIT reemplazada por licencia propietaria (placeholder, `[[confirmar: licencia comercial]]`).
+
+[Sin publicar]: https://github.com/Fabric-Data-IT/Widget-Where-to-Stream/compare/v2.0.0-beta.1...HEAD
+[2.0.0-beta.1]: https://github.com/Fabric-Data-IT/Widget-Where-to-Stream/releases/tag/v2.0.0-beta.1
