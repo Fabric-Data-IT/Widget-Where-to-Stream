@@ -1,14 +1,14 @@
 # Integración del widget Where to Stream v2
 
 > Guía para el equipo y base para la versión pública (en inglés) que se le dará al cliente.
-> `dxxxx.cloudfront.net` es la URL de CloudFront que sale del apply de `terraform/widget-cdn`
-> (API-Insights-Integrations); se reemplaza acá cuando exista.
+> `dr0xik8q1x0m3.cloudfront.net` es la distribución de CloudFront de `terraform/widget-cdn`
+> (API-Insights-Integrations): sirve la API (`/v1/where-to-stream*`) y el bundle.
 
 ## 1. Snippet
 
 ```html
 <script
-  src="https://dxxxx.cloudfront.net/where-to-stream/2.0.0/where-to-stream.js"
+  src="https://dr0xik8q1x0m3.cloudfront.net/where-to-stream/2.0.0/where-to-stream.js"
   integrity="sha384-…"
   crossorigin="anonymous"
   defer></script>

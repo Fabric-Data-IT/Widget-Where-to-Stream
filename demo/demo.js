@@ -1,8 +1,7 @@
 // Chrome de la página de demo. El widget no depende de nada de esto.
 import { MOCK_BASE, MOCK_KEY, MOCK_KEY_BLOCKED, MOCK_TITLES } from './mock-api.js';
 
-// [[confirmar: dominio del CDN]] — ver docs/INTEGRACION.md.
-const CDN = 'https://dxxxx.cloudfront.net/where-to-stream'; // URL de CloudFront: se reemplaza tras el apply
+const CDN = 'https://dr0xik8q1x0m3.cloudfront.net/where-to-stream';
 
 // 1) Mock instalado (import de arriba) → 2) configurar los widgets → 3) cargar el bundle.
 for (const el of document.querySelectorAll('fabric-where-to-stream[data-demo]')) {
