@@ -100,10 +100,12 @@ npm run demo        # http://localhost:4173/demo/  (con mock)
 2/where-to-stream.js       alias de major → Cache-Control: public, max-age=300
 ```
 
-Publicar (cuando haya OK de infra): `aws s3 sync dist/cdn/ s3://<bucket-cdn>/ …` con los
-`Cache-Control` de arriba + invalidación de CloudFront **solo** del alias de major. Bucket,
-distribución y dominio `[[confirmar]]`; nada de eso está creado. Ideal: un workflow que
-publique al crear el tag `v2.x.y`, con aprobación manual.
+Publicar: empujar el tag `v<versión de package.json>` (por ejemplo `v2.0.0`). El workflow
+`publish.yml` verifica, sube `/<versión>/` (inmutable: falla si ya existe) y `/<major>/` con los
+`Cache-Control` de arriba, e invalida solo el alias de major. La infra (bucket, CloudFront,
+rol de AWS) está en `API-Insights-Integrations/terraform/widget-cdn`, **sin aplicar** hasta
+que exista el DNS; de ahí salen las variables del repo `CDN_PUBLISH_ROLE_ARN`, `CDN_BUCKET` y
+`CDN_DISTRIBUTION_ID`.
 
 Presupuesto de tamaño: **15 KB gzip** (`npm run size` falla si se pasa). Hoy: ~5,7 KB gzip.
 

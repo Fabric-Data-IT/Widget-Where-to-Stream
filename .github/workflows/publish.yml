@@ -1,0 +1,66 @@
+name: Publish to CDN
+
+# Publica el bundle en cdn.origin.fabricdata.com al empujar un tag `v2.x.y` igual a la versión
+# de package.json. El rol de AWS solo confía en tags `v*` de este repo (terraform/widget-cdn
+# en API-Insights-Integrations), y de ahí salen las tres variables del repo que usa este job.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency: publish-cdn
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint && npm run typecheck && npm test && npm run build && npm run size
+
+      - name: El tag coincide con package.json
+        id: v
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [ "${GITHUB_REF_NAME}" = "v${version}" ] || { echo "tag ${GITHUB_REF_NAME} != v${version}"; exit 1; }
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "major=${version%%.*}" >> "$GITHUB_OUTPUT"
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.CDN_PUBLISH_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Subir versión (inmutable) y alias de major
+        env:
+          BUCKET: ${{ vars.CDN_BUCKET }}
+          VERSION: ${{ steps.v.outputs.version }}
+          MAJOR: ${{ steps.v.outputs.major }}
+        run: |
+          # Los clientes fijan la versión con SRI: una versión publicada no se pisa nunca.
+          if aws s3 ls "s3://${BUCKET}/where-to-stream/${VERSION}/where-to-stream.js" >/dev/null; then
+            echo "where-to-stream/${VERSION} ya existe en el CDN: subí la versión en package.json"; exit 1
+          fi
+          aws s3 cp "dist/cdn/where-to-stream/${VERSION}/" "s3://${BUCKET}/where-to-stream/${VERSION}/" --recursive \
+            --cache-control "public, max-age=31536000, immutable"
+          aws s3 cp "dist/cdn/where-to-stream/${MAJOR}/" "s3://${BUCKET}/where-to-stream/${MAJOR}/" --recursive \
+            --cache-control "public, max-age=300"
+
+      - name: Invalidar el alias de major
+        run: |
+          aws cloudfront create-invalidation --distribution-id "${{ vars.CDN_DISTRIBUTION_ID }}" \
+            --paths "/where-to-stream/${{ steps.v.outputs.major }}/*"
+
+      - name: Resumen
+        run: |
+          echo "### where-to-stream ${{ steps.v.outputs.version }}" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat "dist/cdn/where-to-stream/${{ steps.v.outputs.version }}/sri.json" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
