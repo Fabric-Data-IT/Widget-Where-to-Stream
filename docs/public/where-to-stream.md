@@ -1,6 +1,6 @@
 <!--
 BORRADOR para la base de conocimiento pública. Antes de publicar:
-- Las URLs de CDN y API dependen del DNS (OG-1104): hoy no resuelven.
+- Reemplazar https://dxxxx.cloudfront.net por la URL real (sale del apply de terraform/widget-cdn).
 - Reemplazar 2.0.0 y el hash de integrity por los del release publicado.
 - Confirmar con Legal el link a los términos de la licencia comercial.
 - Confirmar el canal de soporte para pedir keys.
@@ -36,7 +36,7 @@ the list of allowed origins — the widget only loads on those websites. We also
 
 ```html
 <script
-  src="https://cdn.origin.fabricdata.com/where-to-stream/2.0.0/where-to-stream.js"
+  src="https://dxxxx.cloudfront.net/where-to-stream/2.0.0/where-to-stream.js"
   integrity="sha384-…"
   crossorigin="anonymous"
   defer></script>
@@ -121,8 +121,8 @@ in a new tab and are marked `rel="sponsored"`.
 - Data from our API is inserted as text only, never as HTML; only `https:` links are
   accepted.
 - If your site uses a Content Security Policy, allow:
-  - `script-src https://cdn.origin.fabricdata.com`
-  - `connect-src https://widgets.origin.fabricdata.com`
+  - `script-src https://dxxxx.cloudfront.net`
+  - `connect-src https://dxxxx.cloudfront.net`
   - `img-src` for platform logos.
 - Clicks are counted per customer, country and platform only: the click tracker does not
   store IP addresses, user agents or referrers, and opens the platform with

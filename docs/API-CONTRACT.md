@@ -28,8 +28,9 @@ el GET en una request "no simple" y obliga a un **preflight CORS** (`OPTIONS`) p
 la query, el GET es simple, sale en un solo viaje y se puede cachear en CDN. La key **no es
 secreta**: lo que la protege es la allowlist de dominios (abajo).
 
-`base` por defecto en el widget: `https://widgets.origin.fabricdata.com` — `[[confirmar: dominio]]`
-(requiere DNS + custom domain de API Gateway: necesita OK de Joel).
+`base` por defecto en el widget: la que fija el build con `WIDGET_BASE_URL`. Para el MVP es la
+URL por defecto de CloudFront (`https://dxxxx.cloudfront.net`, que enruta `/v1/where-to-stream*`
+a la API); más adelante, `https://widgets.origin.fabricdata.com` en la misma distribución.
 
 ## Response 200
 

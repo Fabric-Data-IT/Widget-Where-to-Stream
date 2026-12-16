@@ -1,8 +1,9 @@
 name: Publish to CDN
 
-# Publica el bundle en cdn.origin.fabricdata.com al empujar un tag `v2.x.y` igual a la versión
+# Publica el bundle en el CDN (CloudFront) al empujar un tag `v2.x.y` igual a la versión
 # de package.json. El rol de AWS solo confía en tags `v*` de este repo (terraform/widget-cdn
-# en API-Insights-Integrations), y de ahí salen las tres variables del repo que usa este job.
+# en API-Insights-Integrations), y de ahí salen las variables del repo que usa este job.
+# WIDGET_BASE_URL queda compilada como api-base por defecto (hoy la URL *.cloudfront.net).
 on:
   push:
     tags: ['v*']
@@ -24,6 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint && npm run typecheck && npm test && npm run build && npm run size
+        env:
+          WIDGET_BASE_URL: ${{ vars.WIDGET_BASE_URL }}
 
       - name: El tag coincide con package.json
         id: v

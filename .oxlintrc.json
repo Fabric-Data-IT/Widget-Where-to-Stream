@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "categories": { "correctness": "error", "suspicious": "warn" },
-  "rules": { "no-underscore-dangle": ["warn", { "allow": ["__VERSION__"] }] },
+  "rules": { "no-underscore-dangle": ["warn", { "allow": ["__VERSION__", "__API_BASE__"] }] },
   "ignorePatterns": ["dist", "node_modules", "index.html"]
 }

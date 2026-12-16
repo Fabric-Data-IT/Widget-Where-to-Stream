@@ -15,6 +15,9 @@ const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url
 const version = pkg.version;
 const major = version.split('.')[0];
 const banner = `/*! fabric-where-to-stream v${version} | (c) Fabric Data | Propietario */`;
+// URL pública de la API (CloudFront). Sin la variable queda el dominio propio previsto.
+const apiBase = (process.env.WIDGET_BASE_URL || 'https://widgets.origin.fabricdata.com').replace(/\/+$/, '');
+if (!/^https:\/\/[^/]+$/.test(apiBase)) throw new Error(`WIDGET_BASE_URL inválida: ${apiBase}`);
 
 await rm('dist', { recursive: true, force: true });
 
@@ -23,7 +26,7 @@ const common = {
   bundle: true,
   minify: true,
   target: ['es2020'],
-  define: { __VERSION__: JSON.stringify(version) },
+  define: { __VERSION__: JSON.stringify(version), __API_BASE__: JSON.stringify(apiBase) },
   banner: { js: banner },
   legalComments: 'none',
   logLevel: 'warning',
@@ -44,4 +47,4 @@ await writeFile(
   `dist/cdn/where-to-stream/${version}/sri.json`,
   JSON.stringify({ version, file: 'where-to-stream.js', integrity: sri }, null, 2) + '\n',
 );
-console.log(`where-to-stream v${version} → dist/  (SRI ${sri})`);
+console.log(`where-to-stream v${version} → dist/  (api ${apiBase}, SRI ${sri})`);

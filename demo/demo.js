@@ -2,7 +2,7 @@
 import { MOCK_BASE, MOCK_KEY, MOCK_KEY_BLOCKED, MOCK_TITLES } from './mock-api.js';
 
 // [[confirmar: dominio del CDN]] — ver docs/INTEGRACION.md.
-const CDN = 'https://cdn.origin.fabricdata.com/where-to-stream';
+const CDN = 'https://dxxxx.cloudfront.net/where-to-stream'; // URL de CloudFront: se reemplaza tras el apply
 
 // 1) Mock instalado (import de arriba) → 2) configurar los widgets → 3) cargar el bundle.
 for (const el of document.querySelectorAll('fabric-where-to-stream[data-demo]')) {

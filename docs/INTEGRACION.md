@@ -1,13 +1,14 @@
 # Integración del widget Where to Stream v2
 
 > Guía para el equipo y base para la versión pública (en inglés) que se le dará al cliente.
-> Las URLs de CDN y API están marcadas `[[confirmar]]`: dependen de DNS/infra con OK de Joel.
+> `dxxxx.cloudfront.net` es la URL de CloudFront que sale del apply de `terraform/widget-cdn`
+> (API-Insights-Integrations); se reemplaza acá cuando exista.
 
 ## 1. Snippet
 
 ```html
 <script
-  src="https://cdn.origin.fabricdata.com/where-to-stream/2.0.0/where-to-stream.js"
+  src="https://dxxxx.cloudfront.net/where-to-stream/2.0.0/where-to-stream.js"
   integrity="sha384-…"
   crossorigin="anonymous"
   defer></script>
@@ -38,7 +39,7 @@
 | `locale` | no | `en` · `es` · `pt` | `lang` de la página → navegador → `en` |
 | `theme` | no | `dark` · `light` | `dark` |
 | `layout` | no | `full` (agrupado por modelo) · `compact` (fila de logos) · `badge` (pastilla en línea: «Ver en» + hasta 3 logos, uno por plataforma, y «+N») | `full` |
-| `api-base` | no | URL | `https://widgets.origin.fabricdata.com` `[[confirmar]]` |
+| `api-base` | no | URL | la del CDN de donde salió el script (`WIDGET_BASE_URL` al compilar) |
 
 Cambiar un atributo en vivo re-renderiza (y vuelve a pedir si cambió un dato).
 
