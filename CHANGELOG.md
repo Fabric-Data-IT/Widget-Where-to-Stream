@@ -4,6 +4,20 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado 
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Diseño nuevo (archivo de Pencil `where-to-stream-devtools.pen`): título «Where to watch», logos de 44 px en grilla con nombre y precio debajo, grupo «Subscription».
+- Pie: «Prices updated …» (desde `updatedAt`) y «Powered by Origin Insights».
+- `compact`: un logo por plataforma, hasta 4 y «+N», más la línea «Alquiler desde …» con el precio más bajo.
+- `badge`: «Watch it on» + pastilla con hasta 3 logos y el total de opciones.
+- Sin ofertas: aviso con ícono y una segunda línea. En `badge` no se muestra nada.
+- Key inválida o dominio no permitido: el lector no ve nada; en localhost/`*.test` o con `debug` se ve un aviso para quien integra.
+
+### Agregado
+
+- Atributo `debug`.
+- Eventos: `fws:load` suma `groups` y `ms`; `fws:click` suma `provider`, `group`, `price` y `url`; `fws:error` suma `status` y `code`. Los campos anteriores siguen.
+
 ## [2.0.0-beta.1] - 2026-12-16
 
 Primera versión publicada en el CDN: `https://dr0xik8q1x0m3.cloudfront.net/where-to-stream/2.0.0-beta.1/where-to-stream.js`

@@ -14,8 +14,8 @@ free, rent or buy — with one script tag and one HTML element.
 - **Lightweight:** about 6 KB gzipped, no dependencies.
 - **Isolated:** renders in a Shadow DOM, so your CSS and the widget's never clash.
 - **Localized:** English, Spanish and Portuguese, with prices in the local currency.
-- **Three layouts:** a full list grouped by access model, a compact row of logos, or an
-  inline badge.
+- **Three layouts:** a full list grouped by access model, a compact row of logos with the
+  lowest rental price, or an inline badge.
 
 ## 1. Get a key
 
@@ -65,6 +65,7 @@ the list of allowed origins — the widget only loads on those websites. We also
 | `locale` | no | `en` · `es` · `pt` | page `lang`, then browser, then `en` |
 | `theme` | no | `dark` · `light` | `dark` |
 | `layout` | no | `full` · `compact` · `badge` | `full` |
+| `debug` | no | present or absent | absent. Shows key and domain errors on the page; without it they only show on `localhost` and `*.test`. Remove it before going live. |
 
 Changing an attribute at runtime updates the widget.
 
@@ -98,9 +99,9 @@ Events bubble out of the widget, so you can listen on `document`:
 
 | Event | `detail` |
 |-------|----------|
-| `fws:load` | `{ id, country, offers }` — number of offers shown |
-| `fws:click` | `{ platformId, monetization }` |
-| `fws:error` | `{ id, country, kind }` — `auth` · `rate` · `network` · `server` · `invalid` |
+| `fws:load` | `{ id, country, offers, groups, ms }` — offers shown, groups with offers, request time |
+| `fws:click` | `{ platformId, monetization, provider, group, price, url }` — `price` is `{ amount, currency }` or `null` |
+| `fws:error` | `{ id, country, kind, status, code }` — `kind`/`code`: `auth` · `rate` · `network` · `server` · `invalid`; `status` is the HTTP status, 0 without a response |
 
 ```js
 document.addEventListener('fws:click', (e) => {
@@ -132,8 +133,9 @@ in a new tab and are marked `rel="sponsored"`.
 | What you see | Likely cause |
 |--------------|--------------|
 | "Widget not configured: missing …" | A required attribute is missing or empty. |
-| "Streaming options are unavailable right now." and a console warning about the key | The key is wrong or revoked, or the page's origin is not in the key's allowed list. Check the exact scheme and subdomain (`https://www.` vs `https://`). |
-| "Not available to stream in … right now." | The title has no offers in that country, or the ID is unknown. Check `id-type`. |
+| Nothing on the live site, "Key not valid for this domain" on `localhost` or with `debug`, and a console warning | The key is wrong or revoked, or the page's origin is not in the key's allowed list. Check the exact scheme and subdomain (`https://www.` vs `https://`). |
+| "Streaming options are unavailable right now." | The API could not be reached or failed. It clears on its own. |
+| "Not streaming in … yet" | The title has no offers in that country, or the ID is unknown. Check `id-type`. In `badge` nothing is shown. |
 | The widget never appears | The script was blocked: check your CSP and the `integrity` hash. |
 
 ## 9. Browser support

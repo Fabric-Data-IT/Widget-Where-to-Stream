@@ -18,6 +18,8 @@ function offer(over: Record<string, unknown> = {}) {
   };
 }
 
+const price = (amount: number) => ({ amount, currency: 'MXN' });
+
 function respond(body: unknown, status = 200) {
   return vi.fn(async () => new Response(JSON.stringify(body), { status }));
 }
@@ -51,6 +53,7 @@ describe('<fabric-where-to-stream>', () => {
       respond({
         country: 'US',
         title: { name: 'Inception', year: 2010, type: 'movie' },
+        updatedAt: new Date(Date.now() - 2 * 3600e3).toISOString(),
         offers: [
           offer({ platformId: 'apple', platformName: 'Apple TV', monetization: 'rent', price: { amount: 3.99, currency: 'USD' } }),
           offer(),
@@ -60,13 +63,15 @@ describe('<fabric-where-to-stream>', () => {
     );
     const el = await mount({ uid: 'oi-123', country: 'us', locale: 'en' });
     const s = shadow(el);
-    expect([...s.querySelectorAll('h3')].map((x) => x.textContent)).toEqual(['Stream', 'Free', 'Rent']);
+    expect([...s.querySelectorAll('h3')].map((x) => x.textContent)).toEqual(['Subscription', 'Free', 'Rent']);
+    expect(s.querySelector('h2')!.textContent).toBe('Where to watch');
     expect(s.querySelector('.sub')!.textContent).toBe('Inception (2010) · United States');
     expect(s.querySelector('a.o')!.getAttribute('rel')).toBe('noopener noreferrer sponsored');
     expect(s.textContent).toContain('$3.99');
     // Sin logo → iniciales.
     expect(s.querySelector('.in')!.textContent).toBe('PT');
-    expect(s.textContent).toContain('Origin Nexus');
+    expect(s.querySelector('.by')!.textContent).toBe('Powered by Origin Insights');
+    expect(s.querySelector('.ft')!.textContent).toMatch(/Prices updated 2\s?h/);
     expect(s.textContent).not.toMatch(/bb ?media/i);
   });
 
@@ -117,25 +122,35 @@ describe('<fabric-where-to-stream>', () => {
   it('estado vacío con el país en el idioma del widget', async () => {
     vi.stubGlobal('fetch', respond({ country: 'AR', offers: [] }));
     const el = await mount({ uid: 'x', country: 'AR', locale: 'es' });
-    expect(shadow(el).querySelector('.msg')!.textContent).toBe('Por ahora no está disponible en Argentina.');
+    expect(shadow(el).querySelector('.nt b')!.textContent).toBe('Todavía no está en Argentina');
   });
 
   it('404 se muestra como vacío, no como error', async () => {
     vi.stubGlobal('fetch', respond({ error: 'not found' }, 404));
     const el = await mount({ uid: 'x', country: 'US' });
-    expect(shadow(el).querySelector('.msg')!.textContent).toContain('Not available');
+    expect(shadow(el).querySelector('.nt b')!.textContent).toBe('Not streaming in United States yet');
   });
 
-  it('403 (dominio no autorizado) → error genérico + evento fws:error kind=auth', async () => {
+  it('403 en un sitio real: el lector no ve nada, sale fws:error con status', async () => {
     vi.stubGlobal('fetch', respond({}, 403));
+    vi.stubGlobal('location', new URL('https://news.example.com/review'));
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const events: CustomEvent[] = [];
     document.addEventListener('fws:error', (e) => events.push(e as CustomEvent), { once: true });
     const el = await mount({ uid: 'x', country: 'US' });
-    expect(shadow(el).querySelector('.msg')!.textContent).toBe(
-      'Streaming options are unavailable right now.',
-    );
-    expect(events[0]?.detail.kind).toBe('auth');
+    expect(shadow(el).querySelector('.w')!.hasAttribute('hidden')).toBe(true);
+    expect(events[0]?.detail).toMatchObject({ kind: 'auth', status: 403, code: 'auth' });
+    warn.mockRestore();
+  });
+
+  it('403 con `debug`: quien integra ve el aviso con su host', async () => {
+    vi.stubGlobal('fetch', respond({}, 403));
+    vi.stubGlobal('location', new URL('https://news.example.com/review'));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const el = await mount({ uid: 'x', country: 'US', debug: '' });
+    const s = shadow(el);
+    expect(s.querySelector('.er b')!.textContent).toBe('Key not valid for this domain');
+    expect(s.querySelector('.er span')!.textContent).toContain('news.example.com');
     warn.mockRestore();
   });
 
@@ -166,14 +181,30 @@ describe('<fabric-where-to-stream>', () => {
     expect(f).toHaveBeenCalledTimes(2);
   });
 
-  it('layout compact no agrupa', async () => {
-    vi.stubGlobal('fetch', respond({ offers: [offer(), offer({ platformId: 'b', monetization: 'buy' })] }));
-    const el = await mount({ uid: 'x', country: 'US', layout: 'compact' });
-    expect(shadow(el).querySelectorAll('h3').length).toBe(0);
-    expect(shadow(el).querySelectorAll('li').length).toBe(2);
+  it('layout compact: sin grupos, 4 logos + "+N" y el alquiler más barato', async () => {
+    vi.stubGlobal(
+      'fetch',
+      respond({
+        offers: [
+          offer(),
+          offer({ platformId: 'max', platformName: 'Max' }),
+          offer({ platformId: 'apple', platformName: 'Apple TV', monetization: 'rent', price: price(99) }),
+          offer({ platformId: 'prime', platformName: 'Prime Video', monetization: 'rent', price: price(79) }),
+          offer({ platformId: 'prime', platformName: 'Prime Video', monetization: 'buy', price: price(49) }),
+          offer({ platformId: 'mubi', platformName: 'MUBI', monetization: 'rent', price: price(89) }),
+          offer({ platformId: 'claro', platformName: 'Claro', monetization: 'buy', price: price(199) }),
+        ],
+      }),
+    );
+    const el = await mount({ uid: 'x', country: 'MX', layout: 'compact', locale: 'es' });
+    const s = shadow(el);
+    expect(s.querySelectorAll('h3').length).toBe(0);
+    expect(s.querySelectorAll('.o').length).toBe(4);
+    expect(s.querySelector('.mo')!.textContent).toBe('+2');
+    expect(s.querySelector('.from')!.textContent).toMatch(/^Alquiler desde .*79/);
   });
 
-  it('layout badge: un logo por plataforma, suscripción primero, máximo 3 y "+N"', async () => {
+  it('layout badge: un logo por plataforma, suscripción primero, máximo 3 y el total', async () => {
     vi.stubGlobal(
       'fetch',
       respond({
@@ -194,15 +225,38 @@ describe('<fabric-where-to-stream>', () => {
       'Ver en Pluto TV, con anuncios · HD',
       'Ver en Apple TV, HD',
     ]);
-    expect(s.querySelector('.more')!.textContent).toBe('+2');
-    expect(s.querySelector('.more')!.getAttribute('title')).toBe('2 más');
+    expect(s.querySelector('.bl')!.textContent).toBe('Ver en');
+    expect(s.querySelector('.cnt')!.textContent).toBe('5 opciones');
   });
 
-  it('layout badge sin sobrantes no muestra "+N"', async () => {
+  it('layout badge con una plataforma: singular; sin ofertas: no muestra nada', async () => {
     vi.stubGlobal('fetch', respond({ offers: [offer()] }));
     const el = await mount({ uid: 'x', country: 'US', layout: 'badge' });
-    expect(shadow(el).querySelector('.more')).toBeNull();
-    expect(shadow(el).querySelectorAll('li').length).toBe(1);
+    expect(shadow(el).querySelector('.cnt')!.textContent).toBe('1 option');
+    vi.stubGlobal('fetch', respond({ offers: [] }));
+    const empty = await mount({ uid: 'y', country: 'US', layout: 'badge' });
+    expect(shadow(empty).querySelector('.w')!.hasAttribute('hidden')).toBe(true);
+  });
+
+  it('eventos: fws:load con grupos y ms; fws:click con plataforma, grupo, precio y url', async () => {
+    const rent = offer({ platformId: 'apple', monetization: 'rent', price: { amount: 5.99, currency: 'USD' } });
+    vi.stubGlobal('fetch', respond({ offers: [offer(), rent] }));
+    const got: Record<string, unknown>[] = [];
+    const on = (e: Event) => got.push((e as CustomEvent).detail);
+    document.addEventListener('fws:load', on);
+    document.addEventListener('fws:click', on);
+    const el = await mount({ uid: 'x', country: 'US' });
+    (shadow(el).querySelectorAll('a.o')[1] as HTMLElement).dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    document.removeEventListener('fws:load', on);
+    document.removeEventListener('fws:click', on);
+    expect(got[0]).toMatchObject({ offers: 2, groups: 2 });
+    expect(typeof got[0]!.ms).toBe('number');
+    expect(got[1]).toMatchObject({
+      provider: 'apple',
+      group: 'rent',
+      price: { amount: 5.99, currency: 'USD' },
+      url: 'https://click.origin.fabricdata.com/r/abc',
+    });
   });
 });
 

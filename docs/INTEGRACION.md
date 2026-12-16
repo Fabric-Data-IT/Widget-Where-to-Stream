@@ -38,7 +38,8 @@
 | `client-key` | sí | publishable key del cliente | — |
 | `locale` | no | `en` · `es` · `pt` | `lang` de la página → navegador → `en` |
 | `theme` | no | `dark` · `light` | `dark` |
-| `layout` | no | `full` (agrupado por modelo) · `compact` (fila de logos) · `badge` (pastilla en línea: «Ver en» + hasta 3 logos, uno por plataforma, y «+N») | `full` |
+| `layout` | no | `full` (agrupado por modelo) · `compact` (hasta 4 logos, «+N» y «Alquiler desde …») · `badge` (en línea: «Ver en» + pastilla con hasta 3 logos y el total de opciones) | `full` |
+| `debug` | no | presente o ausente | ausente. Con `debug`, un error de key o dominio muestra un aviso para quien integra; sin él solo se ve en localhost y `*.test`. No dejarlo en producción |
 | `api-base` | no | URL | la del CDN de donde salió el script (`WIDGET_BASE_URL` al compilar) |
 
 Cambiar un atributo en vivo re-renderiza (y vuelve a pedir si cambió un dato).
@@ -66,9 +67,9 @@ Salen del shadow root (`bubbles` + `composed`):
 
 | Evento | `detail` |
 |--------|----------|
-| `fws:load` | `{ id, country, offers }` (cantidad de ofertas) |
-| `fws:click` | `{ platformId, monetization }` |
-| `fws:error` | `{ id, country, kind }` — `auth` · `rate` · `network` · `server` · `invalid` |
+| `fws:load` | `{ id, country, offers, groups, ms }` (ofertas, grupos con ofertas, ms de la request) |
+| `fws:click` | `{ platformId, monetization, provider, group, price, url }` (`price` = `{ amount, currency }` o `null`) |
+| `fws:error` | `{ id, country, kind, status, code }` — `kind`/`code`: `auth` · `rate` · `network` · `server` · `invalid`; `status` HTTP (0 si no hubo respuesta) |
 
 ```js
 document.addEventListener('fws:click', (e) => analytics.track('where_to_stream_click', e.detail));
