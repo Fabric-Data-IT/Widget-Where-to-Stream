@@ -33,19 +33,17 @@ src/api.ts              fetch + caché compartida + validación de la respuesta
 src/styles.ts           CSS del shadow root (sobre tokens --nx-*)
 src/tokens.generated.ts GENERADO desde @fabric-data-it/nexus-tokens
 demo/                   página de demo + mock de la API (no entra en el bundle)
-index.html              demo LEGACY (v1, BB Media) que sirve GitHub Pages hoy
 ```
 
 **Tokens:** el look sale de `@fabric-data-it/nexus-tokens` (fuente de verdad: Live Streaming).
 Mientras el paquete no esté publicado en GitHub Packages, `tokens:sync` lo lee de una copia
 local (`NEXUS_TOKENS_DIR`); el resultado se commitea, así que CI no depende del paquete.
 
-## Legacy (v1)
+## GitHub Pages
 
-`index.html` es la demo vieja (Vue + Bootstrap, marca BB Media) que publica **GitHub Pages**
-desde `main`. **No funciona:** su script (`bb-media.com/widgets/where_to_stream.js`) da 404 y
-el proxy `middle.bb-media.com` responde 500. Este PR le agrega un aviso visible; mergear a
-`main` lo publica en Pages.
+`.github/workflows/pages.yml` publica la demo v2 (con el mock de la API) en cada push a `main`:
+<https://fabric-data-it.github.io/Widget-Where-to-Stream/>. Reemplaza a la demo v1 (Vue, marca
+BB Media), que dependía del proxy `middle.bb-media.com`, apagado el 16-12-2026.
 
 ## Licencia
 
