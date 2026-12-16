@@ -107,7 +107,7 @@ rol de AWS) está en `API-Insights-Integrations/terraform/widget-cdn`, **sin apl
 que exista el DNS; de ahí salen las variables del repo `CDN_PUBLISH_ROLE_ARN`, `CDN_BUCKET` y
 `CDN_DISTRIBUTION_ID`.
 
-Presupuesto de tamaño: **15 KB gzip** (`npm run size` falla si se pasa). Hoy: ~5,7 KB gzip.
+Presupuesto de tamaño: **15 KB gzip** (`npm run size` falla si se pasa). Hoy: ~6 KB gzip (con la variante badge).
 
 ## 7. Migración desde el widget legacy (BB Media)
 
