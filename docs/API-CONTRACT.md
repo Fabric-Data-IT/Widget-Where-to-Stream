@@ -1,7 +1,8 @@
 # Contrato de API: `GET /v1/where-to-stream`
 
-> **Estado:** propuesto. **El endpoint no existe todavía** en la API de Nexus. La demo usa un
-> mock (`demo/mock-api.js`) que sigue este contrato al pie de la letra, errores incluidos.
+> **Estado:** implementado en `API-Insights-Integrations` (PR #37, en producción desde el
+> 06-10-2026; detalle en su `docs/WHERE-TO-STREAM.md`). La demo usa un mock
+> (`demo/mock-api.js`) que sigue este contrato al pie de la letra, errores incluidos.
 > Tipos espejo en [`src/types.ts`](../src/types.ts): si cambia uno, cambia el otro.
 >
 > Dueño sugerido del backend: **back-api-chandra**, en `API-Insights-Integrations` (donde ya

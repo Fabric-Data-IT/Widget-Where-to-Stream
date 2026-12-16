@@ -2,7 +2,7 @@ export type Locale = 'en' | 'es' | 'pt';
 
 export const LOCALES: readonly Locale[] = ['en', 'es', 'pt'];
 
-/** `{c}` = país; `{x}` = atributo faltante. */
+/** `{c}` = país; `{x}` = atributo faltante; `{n}` = cantidad. */
 const STRINGS = {
   en: {
     title: 'Where to stream',
@@ -18,6 +18,7 @@ const STRINGS = {
     on: 'Watch on',
     powered: 'Powered by',
     loading: 'Loading streaming options',
+    more: '{n} more',
   },
   es: {
     title: 'Dónde ver',
@@ -33,6 +34,7 @@ const STRINGS = {
     on: 'Ver en',
     powered: 'Con datos de',
     loading: 'Cargando dónde ver',
+    more: '{n} más',
   },
   pt: {
     title: 'Onde assistir',
@@ -48,6 +50,7 @@ const STRINGS = {
     on: 'Assistir em',
     powered: 'Dados de',
     loading: 'Carregando onde assistir',
+    more: 'mais {n}',
   },
 } as const;
 

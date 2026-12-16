@@ -17,6 +17,8 @@ const GROUPS: ReadonlyArray<{ key: 'subscription' | 'free' | 'rent' | 'buy'; of:
 ];
 
 const ID_TYPES: readonly IdType[] = ['uid', 'imdb', 'tmdb'];
+/** Logos que entran en el badge; el resto se resume en "+N". */
+const BADGE_MAX = 3;
 const BRAND_URL = 'https://fabricorigin.com';
 
 type Attrs = Record<string, string | null | undefined>;
@@ -135,12 +137,13 @@ export class FabricWhereToStream extends HTMLElement {
     this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }));
   }
 
-  private get compact(): boolean {
-    return this.getAttribute('layout') === 'compact';
+  private get layout(): 'full' | 'compact' | 'badge' {
+    const v = this.getAttribute('layout');
+    return v === 'compact' || v === 'badge' ? v : 'full';
   }
 
   private renderLoading(l: Locale): void {
-    const n = this.compact ? 4 : 3;
+    const n = { full: 3, compact: 4, badge: BADGE_MAX }[this.layout];
     const list = h('ul', { 'aria-hidden': 'true' });
     for (let i = 0; i < n; i++) list.append(h('li', { class: 'sk' }));
     this.body.setAttribute('aria-busy', 'true');
@@ -156,7 +159,22 @@ export class FabricWhereToStream extends HTMLElement {
     }
 
     const blocks: HTMLElement[] = [];
-    if (this.compact) {
+    if (this.layout === 'badge') {
+      // Una plataforma por logo, en el orden de los grupos (suscripción primero).
+      const order = (o: Offer) => GROUPS.findIndex((g) => g.of.includes(o.monetization));
+      const seen = new Set<string>();
+      // Ordena una copia: `toSorted()` no existe en los navegadores del target (es2020).
+      const unique = [...data.offers]
+        // oxlint-disable-next-line unicorn/no-array-sort
+        .sort((a, b) => order(a) - order(b))
+        .filter((o) => !seen.has(o.platformId) && seen.add(o.platformId));
+      const extra = unique.length - BADGE_MAX;
+      blocks.push(h('span', { class: 'bl', 'aria-hidden': 'true' }, [t(l, 'on')]), this.list(l, unique.slice(0, BADGE_MAX)));
+      if (extra > 0) {
+        const more = t(l, 'more', { n: String(extra) });
+        blocks.push(h('span', { class: 'more', role: 'img', 'aria-label': more, title: more }, [`+${extra}`]));
+      }
+    } else if (this.layout === 'compact') {
       blocks.push(this.list(l, data.offers));
     } else {
       for (const g of GROUPS) {

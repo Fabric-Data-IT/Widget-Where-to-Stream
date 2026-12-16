@@ -37,7 +37,7 @@
 | `client-key` | sí | publishable key del cliente | — |
 | `locale` | no | `en` · `es` · `pt` | `lang` de la página → navegador → `en` |
 | `theme` | no | `dark` · `light` | `dark` |
-| `layout` | no | `full` (agrupado por modelo) · `compact` (fila de logos) | `full` |
+| `layout` | no | `full` (agrupado por modelo) · `compact` (fila de logos) · `badge` (pastilla en línea: «Ver en» + hasta 3 logos, uno por plataforma, y «+N») | `full` |
 | `api-base` | no | URL | `https://widgets.origin.fabricdata.com` `[[confirmar]]` |
 
 Cambiar un atributo en vivo re-renderiza (y vuelve a pedir si cambió un dato).

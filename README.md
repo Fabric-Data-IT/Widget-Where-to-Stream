@@ -8,9 +8,10 @@ suscripción, gratis/AVOD, alquiler y compra. Shadow DOM, sin dependencias, **~5
 <fabric-where-to-stream uid="oi-1234" country="US" client-key="pk_live_…"></fabric-where-to-stream>
 ```
 
-> **Estado: beta.** El endpoint de datos (`GET /v1/where-to-stream` de la API de Nexus)
-> **todavía no existe**; la demo corre contra un **mock**. CDN y dominio de API están
-> `[[confirmar]]`. Nada de esto está publicado.
+> **Estado: beta.** El endpoint de datos (`GET /v1/where-to-stream`) está en producción desde
+> el 06-10-2026 (repo `API-Insights-Integrations`, `docs/WHERE-TO-STREAM.md`), por ahora solo
+> en la URL de AWS. Falta el dominio `widgets.` / `cdn.origin.fabricdata.com` (DNS, OG-1104) y
+> publicar el bundle en el CDN. La demo sigue corriendo contra un **mock**.
 
 | Doc | Qué tiene |
 |-----|-----------|
