@@ -4,6 +4,11 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado 
 
 ## [Sin publicar]
 
+## [2.0.0-beta.2] - 2026-12-16
+
+En el CDN: `https://dr0xik8q1x0m3.cloudfront.net/where-to-stream/2.0.0-beta.2/where-to-stream.js`
+(el alias `/where-to-stream/2/` pasa a esta versión).
+
 ### Cambiado
 
 - Diseño nuevo (archivo de Pencil `where-to-stream-devtools.pen`): título «Where to watch», logos de 44 px en grilla con nombre y precio debajo, grupo «Subscription».
@@ -46,5 +51,6 @@ legacy (ver `docs/INTEGRACION.md` §7).
 ### Licencia
 - MIT reemplazada por licencia propietaria (placeholder, `[[confirmar: licencia comercial]]`).
 
-[Sin publicar]: https://github.com/Fabric-Data-IT/Widget-Where-to-Stream/compare/v2.0.0-beta.1...HEAD
+[Sin publicar]: https://github.com/Fabric-Data-IT/Widget-Where-to-Stream/compare/v2.0.0-beta.2...HEAD
+[2.0.0-beta.2]: https://github.com/Fabric-Data-IT/Widget-Where-to-Stream/compare/v2.0.0-beta.1...v2.0.0-beta.2
 [2.0.0-beta.1]: https://github.com/Fabric-Data-IT/Widget-Where-to-Stream/releases/tag/v2.0.0-beta.1
