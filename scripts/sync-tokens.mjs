@@ -35,9 +35,4 @@ export const TOKENS_VERSION = ${JSON.stringify(version)};
 export const TOKENS_CSS = ${JSON.stringify(css)};
 `;
 await writeFile(join(root, 'src/tokens.generated.ts'), out);
-// La página de demo usa los mismos tokens para su propio chrome.
-await writeFile(
-  join(root, 'demo/tokens.css'),
-  `/* GENERADO desde ${name}@${version}. No editar. */\n${t.stylesheet()}\n`,
-);
 console.log(`src/tokens.generated.ts ← ${name}@${version} (${dir})`);

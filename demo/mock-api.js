@@ -34,6 +34,7 @@ const FX = { USD: 1, ARS: 1450, BRL: 5.4, GBP: 0.79, EUR: 0.92, MXN: 18.5 };
 const TITLES = {
   'oi-demo-0001': {
     title: { name: 'The Night Shift Archive', year: 2023, type: 'series' },
+    ids: { imdb: 'tt9900001', tmdb: '990001' },
     by: {
       US: [['max', 'subscription', null, '4K'], ['prime', 'buy', 19.99, 'HD'], ['apple', 'buy', 24.99, '4K'], ['tubi', 'ads', null, 'HD']],
       AR: [['max', 'subscription', null, 'HD'], ['prime', 'rent', 2.99, 'HD']],
@@ -45,17 +46,19 @@ const TITLES = {
   },
   'oi-demo-0002': {
     title: { name: 'Coastal Lines', year: 2019, type: 'movie' },
+    ids: { imdb: 'tt9900002', tmdb: '990002' },
     by: {
       US: [['netflix', 'subscription', null, '4K'], ['pluto', 'ads', null, 'HD'], ['apple', 'rent', 3.99, '4K'], ['prime', 'rent', 3.99, 'HD'], ['apple', 'buy', 14.99, '4K']],
       AR: [['netflix', 'subscription', null, 'HD'], ['pluto', 'ads', null, 'HD']],
       BR: [['netflix', 'subscription', null, 'HD']],
       GB: [['mubi', 'subscription', null, 'HD'], ['prime', 'rent', 3.49, 'HD']],
       ES: [['filmin', 'subscription', null, 'HD'], ['prime', 'rent', 3.99, 'HD']],
-      MX: [['netflix', 'subscription', null, 'HD'], ['vix', 'free', null, 'SD']],
+      MX: [['netflix', 'subscription', null, 'HD'], ['max', 'subscription', null, 'HD'], ['vix', 'free', null, 'SD'], ['pluto', 'ads', null, 'HD'], ['prime', 'rent', 4.27, 'HD'], ['apple', 'rent', 4.86, '4K']],
     },
   },
   'oi-demo-0003': {
     title: { name: 'Little Orbit', year: 2021, type: 'movie' },
+    ids: { imdb: 'tt9900003', tmdb: '990003' },
     by: {
       US: [['disney', 'subscription', null, '4K'], ['apple', 'buy', 19.99, '4K']],
       AR: [['disney', 'subscription', null, 'HD']],
@@ -66,10 +69,18 @@ const TITLES = {
     },
   },
   // Existe, pero no hay ofertas en ningún país: estado vacío.
-  'oi-demo-0004': { title: { name: 'Festival Cut', year: 2024, type: 'movie' }, by: {} },
+  'oi-demo-0004': {
+    title: { name: 'Festival Cut', year: 2024, type: 'movie' },
+    ids: { imdb: 'tt9900004', tmdb: '990004' },
+    by: {},
+  },
 };
 
-export const MOCK_TITLES = Object.entries(TITLES).map(([uid, t]) => ({ uid, ...t.title }));
+export const MOCK_TITLES = Object.entries(TITLES).map(([uid, t]) => ({ uid, ...t.ids, ...t.title }));
+
+/** El id puede venir como uid, imdb o tmdb (atributo `id-type`). */
+const find = (id, type) =>
+  type === 'imdb' || type === 'tmdb' ? Object.values(TITLES).find((t) => t.ids[type] === id) : TITLES[id];
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), {
@@ -87,7 +98,7 @@ function handle(url) {
   const country = (q.get('country') || '').toUpperCase();
   if (!/^[A-Z]{2}$/.test(country) || !q.get('id')) return json(400, { error: 'invalid_params' });
 
-  const t = TITLES[q.get('id')];
+  const t = find(q.get('id'), q.get('idType'));
   if (!t) return json(404, { error: 'title_not_found' });
 
   const cur = CUR[country] || 'USD';
@@ -106,7 +117,7 @@ function handle(url) {
     country,
     title: t.title,
     offers,
-    updatedAt: '2026-10-05T06:00:00Z',
+    updatedAt: new Date(Date.now() - 2 * 3600e3).toISOString(), // «hace 2 h», como en el diseño
   });
 }
 
@@ -115,6 +126,15 @@ window.fetch = async (input, init) => {
   const url = new URL(typeof input === 'string' ? input : input.url, location.href);
   if (url.origin !== MOCK_BASE) return realFetch(input, init);
   // Latencia de red simulada para que se vea el skeleton.
+  const t0 = performance.now();
   await new Promise((r) => setTimeout(r, 450));
-  return handle(url);
+  const res = handle(url);
+  // La página de desarrolladores muestra la última petición (panel «Last request»).
+  const body = await res.clone().text();
+  window.dispatchEvent(
+    new CustomEvent('mock:request', {
+      detail: { url, status: res.status, ms: Math.round(performance.now() - t0), bytes: body.length, body: JSON.parse(body) },
+    }),
+  );
+  return res;
 };

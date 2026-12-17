@@ -19,7 +19,7 @@ suscripción, gratis/AVOD, alquiler y compra. Shadow DOM, sin dependencias, **~6
 |-----|-----------|
 | [`docs/INTEGRACION.md`](docs/INTEGRACION.md) | Snippet, atributos, theming, eventos, seguridad, build/CDN, migración desde el legacy |
 | [`docs/API-CONTRACT.md`](docs/API-CONTRACT.md) | Contrato del endpoint y lo que necesita el backend (keys por dominio, rate limit, CORS, caché) |
-| [`demo/`](demo/) | Página de demo con configurador y snippet copiable (`npm run demo`) |
+| [`demo/`](demo/) | Página para desarrolladores: playground, código copiable, eventos y estados (`npm run demo`) |
 
 ## Desarrollo
 
@@ -35,7 +35,7 @@ src/element.ts          el custom element (render sin innerHTML)
 src/api.ts              fetch + caché compartida + validación de la respuesta
 src/styles.ts           CSS del shadow root (sobre tokens --nx-*)
 src/tokens.generated.ts GENERADO desde @fabric-data-it/nexus-tokens
-demo/                   página de demo + mock de la API (no entra en el bundle)
+demo/                   página para desarrolladores + mock de la API (no entra en el bundle)
 ```
 
 **Tokens:** el look sale de `@fabric-data-it/nexus-tokens` (fuente de verdad: Live Streaming).
