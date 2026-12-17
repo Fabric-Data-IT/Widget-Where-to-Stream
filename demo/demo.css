@@ -64,12 +64,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-top: 40px; padding-bottom: 24px; }
 .crumbs { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 600; }
 h1 { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 36px; font-weight: 800; letter-spacing: -0.01em; }
-.beta { padding: 3px 9px; border-radius: 6px; background: var(--violet-bg); color: var(--violet-fg); font-size: 12px; font-weight: 800; letter-spacing: 0; }
+.beta { white-space: nowrap; padding: 3px 9px; border-radius: 6px; background: var(--violet-bg); color: var(--violet-fg); font-size: 12px; font-weight: 800; letter-spacing: 0; }
 .lead { max-width: 760px; margin: 14px 0 0; color: var(--text); font-size: 16px; }
 .stats { display: flex; margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
 .stats div { display: flex; flex-direction: column-reverse; padding: 12px 18px; }
 .stats div + div { border-left: 1px solid var(--line); }
-.stats dd { margin: 0; font-size: 20px; font-weight: 800; }
+.stats dd { margin: 0; font-size: 20px; font-weight: 800; white-space: nowrap; }
 .stats dt { color: var(--muted); font-size: 11px; font-weight: 600; }
 
 /* Paneles */
@@ -193,6 +193,7 @@ td:nth-child(3) { font: 12px var(--mono); }
 .foot-in { display: flex; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; color: var(--muted); font-size: 12px; font-weight: 600; }
 
 @media (max-width: 1240px) {
+  .hero { flex-direction: column; align-items: flex-start; gap: 20px; }
   .play { grid-template-columns: 260px minmax(0, 1fr); }
   .col { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -205,7 +206,7 @@ td:nth-child(3) { font: 12px var(--mono); }
   .hero { flex-direction: column; align-items: stretch; gap: 20px; padding-top: 24px; }
   h1 { flex-wrap: wrap; font-size: 28px; }
   .stats div { flex: 1; padding: 10px 12px; }
-  .stats dd { font-size: 17px; white-space: nowrap; }
+  .stats dd { font-size: 17px; }
   .play, .col, .ref-side { grid-template-columns: 1fr; }
   .states { grid-template-columns: 1fr; }
   .canvas { padding: 12px; }
