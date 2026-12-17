@@ -1,160 +1,270 @@
 <!doctype html>
-<html lang="en" data-nx-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Where to Stream · Origin Nexus widget</title>
+    <title>Where to Stream · Origin Insights Developers</title>
     <meta name="robots" content="noindex" />
+    <link rel="icon" href="./brand/origin-insights.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Nunito:wght@500;600;700;800;900&display=swap"
     />
-    <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="./demo.css" />
   </head>
   <body>
     <header class="top">
       <div class="wrap top-in">
-        <div class="brand">
-          <span class="mark" aria-hidden="true"></span>
-          <span><strong>Origin Nexus</strong> <span class="muted">Widgets</span></span>
-        </div>
-        <span class="pill" id="version">v2 beta</span>
+        <a class="brand" href="./">
+          <img src="./brand/origin-insights.png" alt="" width="26" height="26" />
+          <strong>Origin Insights</strong>
+          <span class="tag">Developers</span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#playground" aria-current="page">Widgets</a>
+          <a href="#reference">Reference</a>
+          <a href="https://github.com/Fabric-Data-IT/Widget-Where-to-Stream/blob/main/CHANGELOG.md">Changelog</a>
+        </nav>
+        <span class="keychip" title="Demo key: it only works against the mock API on this page">
+          <i aria-hidden="true"></i><code>pk_demo_nexus</code><small>sample data</small>
+        </span>
       </div>
     </header>
 
-    <main class="wrap">
-      <section class="hero">
-        <p class="eyebrow">Embeddable widget</p>
-        <h1>Where to Stream</h1>
-        <p class="lead">
-          Show your readers where a movie or series is available in their country — subscription,
-          free, rent or buy — with one script tag and one HTML element. Style-isolated with Shadow
-          DOM, about 5&nbsp;KB gzipped, no dependencies.
-        </p>
-        <div class="notice" role="note">
-          <strong>Sample data.</strong> This demo runs against a <em>mock</em> of the Origin Nexus
-          API, so it works without a key. Titles, prices and logos are placeholders.
+    <main>
+      <section class="wrap hero">
+        <div>
+          <p class="crumbs">Widgets <span aria-hidden="true">›</span> Where to Stream</p>
+          <h1>Where to Stream <span class="beta" id="version">v2 beta</span></h1>
+          <p class="lead">
+            Show your readers where a movie or series is available in their country — subscription,
+            free, rent or buy — with one script tag and one HTML element. Shadow DOM style
+            isolation, under 8&nbsp;KB gzipped, no dependencies.
+          </p>
+        </div>
+        <dl class="stats">
+          <div><dt>gzipped</dt><dd>7.7 KB</dd></div>
+          <div><dt>layouts</dt><dd>3</dd></div>
+          <div><dt>languages</dt><dd>3</dd></div>
+          <div><dt>dependencies</dt><dd>0</dd></div>
+        </dl>
+      </section>
+
+      <section class="wrap play" id="playground" aria-label="Playground">
+        <form class="panel cfg" id="controls" autocomplete="off">
+          <h2>Playground</h2>
+          <p class="sub">Changes update the preview and the embed code</p>
+
+          <label class="fld">
+            <span>Title</span>
+            <span class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <input name="title" id="f-title" list="titles" spellcheck="false" />
+            </span>
+          </label>
+          <datalist id="titles"></datalist>
+          <p class="idline"><span id="f-idtype">uid</span> <span id="f-id"></span></p>
+
+          <label class="fld">
+            <span>Country</span>
+            <select name="country">
+              <option value="US">United States</option>
+              <option value="AR">Argentina</option>
+              <option value="BR">Brazil</option>
+              <option value="GB">United Kingdom</option>
+              <option value="ES">Spain</option>
+              <option value="MX">Mexico</option>
+            </select>
+          </label>
+          <label class="fld">
+            <span>Language</span>
+            <select name="locale">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="pt">Português</option>
+            </select>
+          </label>
+          <fieldset class="fld">
+            <legend>Theme</legend>
+            <div class="seg">
+              <label><input type="radio" name="theme" value="light" checked /><span>Light</span></label>
+              <label><input type="radio" name="theme" value="dark" /><span>Dark</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="fld">
+            <legend>Layout</legend>
+            <div class="seg">
+              <label><input type="radio" name="layout" value="full" checked /><span>Full</span></label>
+              <label><input type="radio" name="layout" value="compact" /><span>Compact</span></label>
+              <label><input type="radio" name="layout" value="badge" /><span>Badge</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="fld">
+            <legend>ID type</legend>
+            <div class="seg">
+              <label><input type="radio" name="idType" value="uid" checked /><span>uid</span></label>
+              <label><input type="radio" name="idType" value="imdb" /><span>imdb</span></label>
+              <label><input type="radio" name="idType" value="tmdb" /><span>tmdb</span></label>
+            </div>
+          </fieldset>
+
+          <p class="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2L14 9V3" /></svg>
+            Sample data from a mock of the API — works without a key. Titles, prices and logos are
+            placeholders.
+          </p>
+        </form>
+
+        <section class="panel prev" aria-labelledby="prev-h">
+          <div class="prev-hd">
+            <h2 id="prev-h">Live preview</h2>
+            <span class="status" id="status" role="status">loading</span>
+            <div class="vp" role="group" aria-label="Viewport">
+              <button type="button" data-w="" aria-pressed="true" aria-label="Desktop">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
+              </button>
+              <button type="button" data-w="560" aria-pressed="false" aria-label="Tablet">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M11 18h2" /></svg>
+              </button>
+              <button type="button" data-w="340" aria-pressed="false" aria-label="Mobile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M11 18h2" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="canvas">
+            <article class="post" id="post">
+              <p class="kicker">The Film Desk · Review</p>
+              <h3 id="post-h">Review</h3>
+              <span class="ln"></span><span class="ln"></span><span class="ln short"></span>
+              <div class="slot">
+                <fabric-where-to-stream id="live"></fabric-where-to-stream>
+              </div>
+              <span class="ln"></span><span class="ln short"></span>
+            </article>
+          </div>
+        </section>
+
+        <div class="col">
+          <section class="panel code" aria-label="Embed code">
+            <div class="code-hd">
+              <div class="tabs" role="tablist" aria-label="Platform">
+                <button type="button" role="tab" data-tab="html" aria-selected="true">HTML</button>
+                <button type="button" role="tab" data-tab="react" aria-selected="false">React</button>
+                <button type="button" role="tab" data-tab="wp" aria-selected="false">WordPress</button>
+              </div>
+              <button type="button" class="btn" id="copy">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre role="tabpanel"><code id="code"></code></pre>
+          </section>
+
+          <section class="panel log" aria-labelledby="ev-h">
+            <div class="panel-hd">
+              <h2 id="ev-h">Events</h2>
+              <button type="button" class="link" id="clear">Clear</button>
+            </div>
+            <ol id="events" aria-live="polite"></ol>
+            <p class="empty" id="events-empty">Interact with the preview to see events.</p>
+          </section>
+
+          <section class="panel req" aria-labelledby="req-h">
+            <div class="panel-hd">
+              <h2 id="req-h">Last request</h2>
+              <span class="mono muted" id="req-meta"></span>
+            </div>
+            <p class="req-line"><b>GET</b> <span id="req-path">—</span></p>
+            <dl class="kv" id="req-kv"></dl>
+          </section>
         </div>
       </section>
 
-      <section class="play" aria-labelledby="play-h">
-        <h2 id="play-h">Playground</h2>
-        <div class="play-grid">
-          <form class="controls" id="controls" autocomplete="off">
-            <label>
-              <span>Title</span>
-              <select name="uid" id="f-uid"></select>
-            </label>
-            <label>
-              <span>Country</span>
-              <select name="country">
-                <option value="US">United States</option>
-                <option value="AR">Argentina</option>
-                <option value="BR">Brazil</option>
-                <option value="GB">United Kingdom</option>
-                <option value="ES">Spain</option>
-                <option value="MX">Mexico</option>
-              </select>
-            </label>
-            <label>
-              <span>Language</span>
-              <select name="locale">
-                <option value="en">English</option>
-                <option value="es">Español</option>
-                <option value="pt">Português</option>
-              </select>
-            </label>
-            <fieldset>
-              <legend>Theme</legend>
-              <div class="seg">
-                <label><input type="radio" name="theme" value="dark" checked /><span>Dark</span></label>
-                <label><input type="radio" name="theme" value="light" /><span>Light</span></label>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>Layout</legend>
-              <div class="seg">
-                <label><input type="radio" name="layout" value="full" checked /><span>Full</span></label>
-                <label><input type="radio" name="layout" value="compact" /><span>Compact</span></label>
-                <label><input type="radio" name="layout" value="badge" /><span>Badge</span></label>
-              </div>
-            </fieldset>
-          </form>
+      <section class="wrap" aria-labelledby="states-h">
+        <h2 class="h2" id="states-h">States</h2>
+        <p class="sub">What readers see in each situation. Every card is a live render of the same widget.</p>
+        <div class="states">
+          <figure>
+            <div class="stage">
+              <fabric-where-to-stream data-demo uid="oi-demo-0002" country="MX" locale="es" layout="compact" theme="light"></fabric-where-to-stream>
+            </div>
+            <figcaption><b>Compact · Spanish · MXN</b><code>layout="compact" locale="es" country="MX"</code></figcaption>
+          </figure>
+          <figure>
+            <div class="stage">
+              <p class="inline">
+                <span class="ln"></span>
+                <fabric-where-to-stream data-demo uid="oi-demo-0001" country="US" layout="badge" theme="light"></fabric-where-to-stream>
+              </p>
+            </div>
+            <figcaption><b>Badge · inline</b><code>layout="badge" — up to 3 logos</code></figcaption>
+          </figure>
+          <figure>
+            <div class="stage">
+              <fabric-where-to-stream data-demo uid="oi-demo-0004" country="AR" theme="light"></fabric-where-to-stream>
+            </div>
+            <figcaption><b>No offers in country</b><code>country="AR" · fws:load offers: 0</code></figcaption>
+          </figure>
+          <figure>
+            <div class="stage">
+              <fabric-where-to-stream data-demo data-blocked debug uid="oi-demo-0001" country="US" theme="light"></fabric-where-to-stream>
+            </div>
+            <figcaption><b>Domain not allowed (403)</b><code>readers see nothing · shown with debug</code></figcaption>
+          </figure>
+        </div>
+      </section>
 
-          <div class="stage" id="stage" data-nx-theme="dark">
-            <fabric-where-to-stream id="live"></fabric-where-to-stream>
+      <section class="wrap ref" id="reference" aria-labelledby="ref-h">
+        <div class="ref-main">
+          <h2 class="h2" id="ref-h">Reference</h2>
+          <p class="sub">Attributes and events for <code>&lt;fabric-where-to-stream&gt;</code>.</p>
+          <div class="panel table">
+            <table>
+              <thead>
+                <tr><th>Attribute</th><th>Required</th><th>Values</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>uid</code></td><td>Yes</td><td>string</td><td>Title ID. Origin UID by default.</td></tr>
+                <tr><td><code>id-type</code></td><td>No</td><td>uid · imdb · tmdb</td><td>What kind of ID <code>uid</code> holds.</td></tr>
+                <tr><td><code>country</code></td><td>Yes</td><td>ISO 3166-1 alpha-2</td><td>Market to show availability for.</td></tr>
+                <tr><td><code>client-key</code></td><td>Yes</td><td>pk_…</td><td>Publishable key, restricted to your domains.</td></tr>
+                <tr><td><code>locale</code></td><td>No</td><td>en · es · pt</td><td>UI language. Defaults to the page <code>lang</code>.</td></tr>
+                <tr><td><code>theme</code></td><td>No</td><td>dark · light</td><td>Color scheme. Override any <code>--nx-*</code> variable to fine-tune.</td></tr>
+                <tr><td><code>layout</code></td><td>No</td><td>full · compact · badge</td><td>Grouped list, one row of logos, or an inline pill.</td></tr>
+                <tr><td><code>debug</code></td><td>No</td><td>boolean</td><td>Shows the key/domain notice outside localhost. Never in production.</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
-
-        <div class="snippet">
-          <div class="snippet-hd">
-            <span>Embed code</span>
-            <button type="button" class="btn" id="copy">Copy</button>
-          </div>
-          <pre><code id="code"></code></pre>
-        </div>
-      </section>
-
-      <section aria-labelledby="var-h">
-        <h2 id="var-h">States</h2>
-        <div class="cards">
-          <figure>
-            <div class="stage" data-nx-theme="light">
-              <fabric-where-to-stream data-demo uid="oi-demo-0001" country="US" theme="light"></fabric-where-to-stream>
-            </div>
-            <figcaption>Light theme, grouped by access model</figcaption>
-          </figure>
-          <figure>
-            <div class="stage" data-nx-theme="dark">
-              <fabric-where-to-stream data-demo uid="oi-demo-0002" country="MX" locale="es" layout="compact"></fabric-where-to-stream>
-            </div>
-            <figcaption>Compact layout, Spanish, MXN prices</figcaption>
-          </figure>
-          <figure>
-            <div class="stage" data-nx-theme="dark">
-              <fabric-where-to-stream data-demo uid="oi-demo-0004" country="US"></fabric-where-to-stream>
-            </div>
-            <figcaption>No offers in the selected country</figcaption>
-          </figure>
-          <figure>
-            <div class="stage" data-nx-theme="dark">
-              <fabric-where-to-stream data-demo data-blocked debug uid="oi-demo-0001" country="US"></fabric-where-to-stream>
-            </div>
-            <figcaption>Key used on a non-allowed domain (403)</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section aria-labelledby="attr-h">
-        <h2 id="attr-h">Attributes</h2>
-        <div class="table">
-          <table>
-            <thead>
-              <tr><th>Attribute</th><th>Required</th><th>Values</th><th>Description</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>uid</code></td><td>Yes</td><td>string</td><td>Title ID. Origin UID by default.</td></tr>
-              <tr><td><code>id-type</code></td><td>No</td><td><code>uid</code> · <code>imdb</code> · <code>tmdb</code></td><td>What kind of ID <code>uid</code> holds.</td></tr>
-              <tr><td><code>country</code></td><td>Yes</td><td>ISO 3166-1 alpha-2</td><td>Market to show availability for.</td></tr>
-              <tr><td><code>client-key</code></td><td>Yes</td><td><code>pk_…</code></td><td>Your publishable key. Public, restricted to your domains.</td></tr>
-              <tr><td><code>locale</code></td><td>No</td><td><code>en</code> · <code>es</code> · <code>pt</code></td><td>UI language. Defaults to the page <code>lang</code>.</td></tr>
-              <tr><td><code>theme</code></td><td>No</td><td><code>dark</code> · <code>light</code></td><td>Color scheme. Override any <code>--nx-*</code> variable for fine-tuning.</td></tr>
-              <tr><td><code>layout</code></td><td>No</td><td><code>full</code> · <code>compact</code> · <code>badge</code></td><td>Grouped list, a single row of logos, or an inline pill with up to 3 logos.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="muted small">
-          Events (bubble out of the shadow root): <code>fws:load</code>, <code>fws:click</code>,
-          <code>fws:error</code>.
-        </p>
+        <aside class="ref-side">
+          <section class="panel">
+            <h3>Events</h3>
+            <p class="sub">Bubble out of the shadow root as <code>CustomEvent</code>s.</p>
+            <dl class="evs">
+              <dt><span class="ev load">fws:load</span></dt><dd>detail: { id, country, offers, groups, ms }</dd>
+              <dt><span class="ev click">fws:click</span></dt><dd>detail: { provider, group, price, url }</dd>
+              <dt><span class="ev error">fws:error</span></dt><dd>detail: { kind, status, code }</dd>
+            </dl>
+          </section>
+          <section class="panel">
+            <h3>Ship it in three steps</h3>
+            <ol class="steps">
+              <li>Ask the Origin Insights team for a publishable key for your domains</li>
+              <li>Paste the script tag once per page</li>
+              <li>Drop the element where readers decide what to watch</li>
+            </ol>
+          </section>
+        </aside>
       </section>
     </main>
 
     <footer class="foot">
-      <div class="wrap">Powered by <strong>Fabric Data</strong> · Origin Nexus</div>
+      <div class="wrap foot-in">
+        <span>Copyright © 2026 Fabric. All Rights Reserved.</span>
+        <span class="mono" id="foot-version"></span>
+      </div>
     </footer>
 
     <script type="module" src="./demo.js"></script>
