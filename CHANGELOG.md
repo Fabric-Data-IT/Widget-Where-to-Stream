@@ -4,6 +4,10 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado 
 
 ## [Sin publicar]
 
+### Agregado
+
+- Página para desarrolladores: sección «Get a key». Entrega al instante una key de prueba que funciona desde localhost y deja pedida la key de producción para los dominios indicados, que se aprueba a mano.
+
 ### Cambiado
 
 - La demo de Pages pasa a ser la página para desarrolladores (diseño de Pencil, marca Origin Insights): playground con tipo de ID, vista previa en un artículo de ejemplo con tamaños de pantalla, código para HTML, React y WordPress, registro de eventos en vivo, última petición, galería de estados y referencia.
