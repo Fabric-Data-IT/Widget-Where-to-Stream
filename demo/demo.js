@@ -257,6 +257,9 @@ $('keyform').addEventListener('submit', async (e) => {
     $('key-req').textContent = data.requestId;
     $('key-ports').textContent = [...new Set(data.testOrigins.map((o) => o.split(':').pop()))].join(', ');
     $('key-rate').textContent = data.testRateLimit;
+    $('key-limits').textContent =
+      (data.testDailyLimit ? ` and ${data.testDailyLimit.toLocaleString('en-US')} per day` : '') +
+      (data.testExpiresAt ? `. Valid until ${new Date(data.testExpiresAt).toLocaleDateString('en-US', { dateStyle: 'medium' })}` : '');
     $('key-snippet').textContent =
       `<script src="${CDN}/${major}/where-to-stream.js" defer></script>\n\n` +
       `<fabric-where-to-stream\n  uid="tt1375666"\n  id-type="imdb"\n  country="US"\n  client-key="${data.testKey}">\n</fabric-where-to-stream>`;

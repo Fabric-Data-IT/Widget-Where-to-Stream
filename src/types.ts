@@ -1,6 +1,6 @@
 /**
- * Contrato de la API que consume el widget. Detalle y reglas del backend en
- * `docs/API-CONTRACT.md`. Si cambia uno, cambia el otro.
+ * Contrato de la API que consume el widget. Detalle y reglas del backend en el repo de la API
+ * (`docs/WIDGET-API-CONTRACT.md`). Si cambia uno, cambia el otro.
  */
 
 /** Cómo se accede a la oferta. `ads` = gratis con publicidad (AVOD/FAST). */

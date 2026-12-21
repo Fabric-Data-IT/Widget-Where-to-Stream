@@ -4,6 +4,10 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado 
 
 ## [Sin publicar]
 
+### Quitado
+
+- Documentación interna del repo (contrato de la API, guía de integración y borrador de la guía pública): la referencia pública es la página para desarrolladores.
+
 ### Agregado
 
 - Página para desarrolladores: sección «Get a key». Entrega al instante una key de prueba que funciona desde localhost y deja pedida la key de producción para los dominios indicados, que se aprueba a mano.
@@ -57,7 +61,7 @@ legacy (ver `docs/INTEGRACION.md` §7).
 - Sin `innerHTML` con datos; URLs solo `https:`; requests sin credenciales; links `noopener noreferrer sponsored`.
 
 ### Licencia
-- MIT reemplazada por licencia propietaria (placeholder, `[[confirmar: licencia comercial]]`).
+- MIT reemplazada por licencia propietaria.
 
 [Sin publicar]: https://github.com/Fabric-Data-IT/Widget-Where-to-Stream/compare/v2.0.0-beta.2...HEAD
 [2.0.0-beta.2]: https://github.com/Fabric-Data-IT/Widget-Where-to-Stream/compare/v2.0.0-beta.1...v2.0.0-beta.2
