@@ -25,6 +25,7 @@
         <nav class="nav" aria-label="Sections">
           <a href="#playground" aria-current="page">Widgets</a>
           <a href="#reference">Reference</a>
+          <a href="#get-key">Get a key</a>
           <a href="https://github.com/Fabric-Data-IT/Widget-Where-to-Stream/blob/main/CHANGELOG.md">Changelog</a>
         </nav>
         <span class="keychip" title="Demo key: it only works against the mock API on this page">
@@ -251,12 +252,51 @@
           <section class="panel">
             <h3>Ship it in three steps</h3>
             <ol class="steps">
-              <li>Ask the Origin Insights team for a publishable key for your domains</li>
+              <li><a href="#get-key">Get a key</a> for your domains: a test key right away, production after review</li>
               <li>Paste the script tag once per page</li>
               <li>Drop the element where readers decide what to watch</li>
             </ol>
           </section>
         </aside>
+      </section>
+
+      <section class="wrap getkey" id="get-key" aria-labelledby="key-h">
+        <div>
+          <h2 class="h2" id="key-h">Get a key</h2>
+          <p class="sub">
+            You get a test key right away. It works from <code>localhost</code> with a low quota, so you
+            can try the widget with real data. Your production key, limited to the domains below, is
+            reviewed by the Origin Insights team and sent to your email.
+          </p>
+        </div>
+        <div class="getkey-grid">
+          <form class="panel keyform" id="keyform" novalidate>
+            <label class="fld"><span>Work email</span>
+              <input type="email" name="email" required maxlength="254" autocomplete="email" />
+            </label>
+            <label class="fld"><span>Company</span>
+              <input name="company" required maxlength="120" autocomplete="organization" />
+            </label>
+            <label class="fld"><span>Your name <small class="muted">optional</small></span>
+              <input name="name" maxlength="120" autocomplete="name" />
+            </label>
+            <label class="fld"><span>Production domains <small class="muted">one per line</small></span>
+              <textarea name="origins" rows="3" required spellcheck="false" placeholder="https://www.example.com&#10;https://*.example.com"></textarea>
+            </label>
+            <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+            <p class="form-err" id="key-err" role="alert" hidden></p>
+            <button type="submit" class="btn big" id="key-submit">Get my test key</button>
+          </form>
+          <section class="panel keyres" id="keyres" aria-live="polite" hidden>
+            <h3>Your test key</h3>
+            <p class="keyline"><code id="key-test"></code>
+              <button type="button" class="btn" id="key-copy">Copy</button>
+            </p>
+            <p class="sub">Works from <code>localhost</code> and <code>127.0.0.1</code> on ports <span id="key-ports"></span>, up to <span id="key-rate"></span> requests per minute.</p>
+            <pre><code id="key-snippet"></code></pre>
+            <p class="sub">Production key request <code id="key-req"></code> is pending review. We'll email it to you once it's approved.</p>
+          </section>
+        </div>
       </section>
     </main>
 

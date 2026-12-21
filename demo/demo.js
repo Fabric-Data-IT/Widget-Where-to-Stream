@@ -213,3 +213,70 @@ s.addEventListener('load', () => {
   }
 });
 document.head.append(s);
+
+// Get a key (OG-1109): pk_test al instante, la pk_live queda pendiente de aprobación.
+const SIGNUP_URL = 'https://dr0xik8q1x0m3.cloudfront.net/v1/widget-keys';
+const SIGNUP_ERRORS = {
+  invalid_email: 'Check the email address.',
+  missing_email: 'Check the email address.',
+  invalid_company: 'Add your company name.',
+  missing_company: 'Add your company name.',
+  invalid_name: 'Check your name.',
+  invalid_origins: 'Use up to 10 domains like https://www.example.com or https://*.example.com.',
+};
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+$('keyform').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const err = $('key-err');
+  const btn = $('key-submit');
+  const body = JSON.stringify({
+    email: f.get('email'),
+    company: f.get('company'),
+    name: f.get('name'),
+    origins: String(f.get('origins')).split(/\s+/).filter(Boolean),
+    website: f.get('website'),
+  });
+  err.hidden = true;
+  btn.disabled = true;
+  try {
+    // La URL de alta pasa por CloudFront con OAC: el POST tiene que traer el hash del body.
+    const r = await fetch(SIGNUP_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-amz-content-sha256': await sha256Hex(body) },
+      body,
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(SIGNUP_ERRORS[data.error] || (r.status === 403 ? 'Too many requests. Try again in a few minutes.' : 'Something went wrong. Try again later.'));
+    $('key-test').textContent = data.testKey;
+    $('key-req').textContent = data.requestId;
+    $('key-ports').textContent = [...new Set(data.testOrigins.map((o) => o.split(':').pop()))].join(', ');
+    $('key-rate').textContent = data.testRateLimit;
+    $('key-snippet').textContent =
+      `<script src="${CDN}/${major}/where-to-stream.js" defer></script>\n\n` +
+      `<fabric-where-to-stream\n  uid="tt1375666"\n  id-type="imdb"\n  country="US"\n  client-key="${data.testKey}">\n</fabric-where-to-stream>`;
+    $('keyres').hidden = false;
+    $('keyres').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (x) {
+    err.textContent = x instanceof TypeError ? 'Could not reach the key service. Try again later.' : x.message;
+    err.hidden = false;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('key-copy').addEventListener('click', async () => {
+  const b = $('key-copy');
+  try {
+    await navigator.clipboard.writeText($('key-test').textContent);
+    b.textContent = 'Copied';
+  } catch {
+    b.textContent = 'Select & copy';
+  }
+  setTimeout(() => (b.textContent = 'Copy'), 1600);
+});
