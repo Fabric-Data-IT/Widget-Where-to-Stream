@@ -17,9 +17,7 @@ suscripción, gratis/AVOD, alquiler y compra. Shadow DOM, sin dependencias, **~6
 
 | Doc | Qué tiene |
 |-----|-----------|
-| [`docs/INTEGRACION.md`](docs/INTEGRACION.md) | Snippet, atributos, theming, eventos, seguridad, build/CDN, migración desde el legacy |
-| [`docs/API-CONTRACT.md`](docs/API-CONTRACT.md) | Contrato del endpoint y lo que necesita el backend (keys por dominio, rate limit, CORS, caché) |
-| [`demo/`](demo/) | Página para desarrolladores: playground, código copiable, eventos y estados (`npm run demo`) |
+| [Página para desarrolladores](https://fabric-data-it.github.io/Widget-Where-to-Stream/demo/) | Snippet, atributos, eventos, estados y alta de keys. Fuente en [`demo/`](demo/) (`npm run demo`) |
 
 ## Desarrollo
 
@@ -50,5 +48,5 @@ BB Media), que dependía del proxy `middle.bb-media.com`, apagado el 16-12-2026.
 
 ## Licencia
 
-Propietaria — ver [`LICENSE`](LICENSE) (`[[confirmar: licencia comercial]]`). Reemplaza la MIT
+Propietaria — ver [`LICENSE`](LICENSE). Reemplaza la MIT
 de "BB Media IT".

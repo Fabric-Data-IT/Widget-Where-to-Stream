@@ -1,7 +1,7 @@
 // MOCK de la API de Nexus para la demo. NO es parte del widget ni del bundle.
 //
 // El endpoint real (`GET /v1/where-to-stream`) todavía no existe: este archivo intercepta
-// `fetch` hacia MOCK_BASE y responde siguiendo docs/API-CONTRACT.md, incluidos los errores
+// `fetch` hacia MOCK_BASE y responde siguiendo el contrato de la API, incluidos los errores
 // (401 sin key, 403 dominio no autorizado, 404 título desconocido). Títulos, ofertas, precios
 // y logos son DATOS DE EJEMPLO.
 export const MOCK_BASE = 'https://mock-api.nexus.invalid';
